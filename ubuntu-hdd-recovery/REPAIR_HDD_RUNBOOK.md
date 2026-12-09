@@ -1,6 +1,11 @@
 # Autonomous Ubuntu Agent Runbook — HDD SMART Diagnostics, Zero-Fill Repair & Safe Reformat
 
-> **INSTRUCTION FOR AI AGENT:** Read this entire runbook first, then execute **Phase 1 immediately** on this Ubuntu machine. Do NOT wait for the user to say "start". Communicate with the user in **Egyptian Arabic** wrapped in `<div dir="rtl">...</div>`.
+> **INSTRUCTION FOR AI AGENT (DIRECT TERMINAL EXECUTION):**
+> 1. Read this entire runbook first, then **EXECUTE ALL COMMANDS YOURSELF DIRECTLY IN YOUR TERMINAL TOOL** — do **NOT** print commands for the user to run or copy-paste manually.
+> 2. Execute **Phase 1 immediately** in the terminal right now without waiting for the user to say "start".
+> 3. Only pause and reply to the user when physical action is required (plugging/unplugging the Type-C cable), if `sudo` needs a password in their terminal, or for the single explicit `YES` confirmation right before running the destructive zero-fill on the verified `/dev/sdX`.
+> 4. Always run non-interactive commands directly (do not run interactive `read -p` scripts unless you are in an interactive TTY).
+> 5. Communicate with the user in **Egyptian Arabic** wrapped in `<div dir="rtl">...</div>`.
 
 ---
 
@@ -69,17 +74,17 @@ sudo dmesg -T | tail -n 30
 
 ---
 
-### Phase 3 — Full Zero-Fill & Bad-Sector Remapping
+### Phase 3 — Full Zero-Fill & Bad-Sector Remapping (Run Directly in Terminal)
 
-Once the user confirms, run the repo's safety wrapper script (recommended) OR the direct `ddrescue` command:
+Once the user gives explicit `YES` confirmation for `/dev/sdX`, **run Option A directly in your terminal tool** (non-interactive, avoids `read -p` TTY hangs):
 
 ```bash
-# Option A: Safety wrapper script (prompts for ERASE-AND-REPAIR confirmation)
-chmod +x ./repair_hdd.sh
-sudo ./repair_hdd.sh /dev/sdX ./hdd_repair_logs
-
-# Option B: Direct ddrescue zero-fill (if running manually)
+# Option A (Preferred for AI Agent in terminal): Direct non-interactive ddrescue zero-fill
+mkdir -p ./hdd_repair_logs
 sudo ddrescue --force /dev/zero /dev/sdX ./hdd_repair_logs/zero_fill.map
+
+# Option B (For manual interactive TTY use only):
+# chmod +x ./repair_hdd.sh && sudo ./repair_hdd.sh /dev/sdX ./hdd_repair_logs
 ```
 
 Notes during Zero-Fill:
